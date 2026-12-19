@@ -44,3 +44,60 @@ if (menuToggle && mobileMenu) {
     });
   });
 }
+
+const LICENSE_API = 'https://greeds-license-api.richardkinney145.workers.dev';
+const orderBanner = document.getElementById('orderStatusBanner');
+
+document.querySelectorAll('.crypto-buy').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const plan = btn.dataset.plan;
+    const orig = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = '⏳ Creating invoice...';
+    try {
+      const resp = await fetch(`${LICENSE_API}/v1/checkout/create`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ plan })
+      });
+      const data = await resp.json();
+      if (data.ok && data.invoice_url) {
+        window.location.href = data.invoice_url;
+      } else {
+        if (orderBanner) {
+          orderBanner.style.display = 'block';
+          orderBanner.innerHTML = `⚠ ${data.error || 'Crypto checkout unavailable.'} — You can also buy directly on <a href="https://t.me/UncGreedy" target="_blank" rel="noopener" class="accent">@UncGreedy Telegram</a>.`;
+        }
+      }
+    } catch {
+      if (orderBanner) {
+        orderBanner.style.display = 'block';
+        orderBanner.innerHTML = `⚠ Could not reach checkout server. Message <a href="https://t.me/UncGreedy" target="_blank" rel="noopener" class="accent">@UncGreedy</a> on Telegram to purchase.`;
+      }
+    } finally {
+      btn.disabled = false;
+      btn.textContent = orig;
+    }
+  });
+});
+
+const orderParam = new URLSearchParams(window.location.search).get('order');
+if (orderParam && orderBanner) {
+  orderBanner.style.display = 'block';
+  orderBanner.textContent = `⏳ Checking payment status for order ${orderParam}...`;
+  (async function pollOrder() {
+    try {
+      const r = await fetch(`${LICENSE_API}/v1/checkout/status?order_id=${encodeURIComponent(orderParam)}`);
+      const d = await r.json();
+      if (d.ok && d.status === 'paid' && d.key_code) {
+        orderBanner.innerHTML = `✅ Payment confirmed! Your NullTrace (${d.plan.toUpperCase()}) License Key: <code>${d.key_code}</code>`;
+        return;
+      }
+      orderBanner.textContent = `⏳ Waiting for blockchain confirmation on order ${orderParam} (status: ${d.status || 'pending'})...`;
+      setTimeout(pollOrder, 6000);
+    } catch {
+      orderBanner.textContent = `⏳ Checking order ${orderParam}...`;
+      setTimeout(pollOrder, 8000);
+    }
+  })();
+}
