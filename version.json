@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
-  "url": "https://dontworryaboutitfam.github.io/dontworryaboutitfam/#download",
-  "notes": "NullTrace v2.0.0 — Multi-Engine Anti-Detect, 196+ Automation Blocks, Multi-Threaded Jobs & Proxy Rotation"
+  "version": "2.0.1",
+  "url": "https://github.com/dontworryaboutitfam/dontworryaboutitfam/releases/download/v2.0.0/NullTrace_Update_Setup.exe",
+  "notes": "Obfuscated release binary, upgraded PSD Editor (canvas drag, undo/redo, layers, presets), and 1-to-1 Anti-Detect Sync (Export/Import + AES-256)."
 }
