@@ -332,6 +332,31 @@ code {
 }
 
 /* Gallery */
+.gallery-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.filter-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.filter-btn:hover { border-color: var(--cyan); color: #FFFFFF; }
+.filter-btn.active {
+  background: #0F293A;
+  border-color: var(--cyan);
+  color: var(--cyan);
+  box-shadow: 0 0 14px rgba(0, 212, 255, 0.16);
+}
 .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .shot-card {
   background: var(--card);
@@ -341,6 +366,7 @@ code {
   cursor: pointer;
   transition: border-color 0.15s, transform 0.15s;
 }
+.shot-card.hidden { display: none; }
 .shot-card:hover { border-color: var(--cyan); transform: translateY(-3px); }
 .shot-card img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; }
 .shot-card figcaption {
@@ -351,6 +377,20 @@ code {
 }
 .shot-card figcaption strong { font-size: 13px; color: #FFFFFF; }
 .shot-card figcaption span { font-size: 11px; color: var(--muted); }
+.addon-banner {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  background: linear-gradient(135deg, #0B192B, #0C121D);
+  border: 1px solid rgba(0, 212, 255, 0.45);
+  border-radius: 14px;
+  padding: 22px 26px;
+}
+.addon-banner h3 { font-size: 18px; font-weight: 800; color: #FFFFFF; margin-bottom: 4px; }
+.addon-banner p { font-size: 13px; color: var(--muted); max-width: 620px; }
 
 /* Plans */
 .plan-card { display: flex; flex-direction: column; gap: 12px; }

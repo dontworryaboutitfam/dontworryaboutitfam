@@ -2,13 +2,39 @@ const lightbox = document.getElementById('lightbox');
 const lbImg = document.getElementById('lbImg');
 const lbCaption = document.getElementById('lbCaption');
 const lbClose = document.getElementById('lbClose');
+const shotCards = Array.from(document.querySelectorAll('.shot-card'));
+let activeLightboxIdx = -1;
 
-document.querySelectorAll('.shot-card').forEach(card => {
+function visibleShots() {
+  return shotCards.filter(c => !c.classList.contains('hidden'));
+}
+
+function openShotAt(idx) {
+  const list = visibleShots();
+  if (!list.length) return;
+  activeLightboxIdx = ((idx % list.length) + list.length) % list.length;
+  const card = list[activeLightboxIdx];
+  lbImg.src = card.dataset.full || '';
+  lbCaption.textContent = card.dataset.caption || '';
+  lightbox.classList.add('open');
+  lightbox.setAttribute('aria-hidden', 'false');
+}
+
+shotCards.forEach(card => {
   card.addEventListener('click', () => {
-    lbImg.src = card.dataset.full || '';
-    lbCaption.textContent = card.dataset.caption || '';
-    lightbox.classList.add('open');
-    lightbox.setAttribute('aria-hidden', 'false');
+    const idx = visibleShots().indexOf(card);
+    openShotAt(idx >= 0 ? idx : 0);
+  });
+});
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const cat = btn.dataset.cat || 'all';
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+    shotCards.forEach(card => {
+      const show = cat === 'all' || card.dataset.cat === cat;
+      card.classList.toggle('hidden', !show);
+    });
   });
 });
 
@@ -16,6 +42,7 @@ function closeLightbox() {
   lightbox.classList.remove('open');
   lightbox.setAttribute('aria-hidden', 'true');
   lbImg.src = '';
+  activeLightboxIdx = -1;
 }
 
 lbClose?.addEventListener('click', closeLightbox);
@@ -23,7 +50,10 @@ lightbox?.addEventListener('click', e => {
   if (e.target === lightbox) closeLightbox();
 });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && lightbox?.classList.contains('open')) closeLightbox();
+  if (!lightbox?.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  else if (e.key === 'ArrowRight') openShotAt(activeLightboxIdx + 1);
+  else if (e.key === 'ArrowLeft') openShotAt(activeLightboxIdx - 1);
 });
 
 const menuToggle = document.getElementById('menuToggle');
