@@ -30,10 +30,22 @@
         <a href="#download">Download</a>
       </nav>
       <div class="nav-actions">
-        <a href="https://t.me/UncGreedy" target="_blank" rel="noopener" class="btn btn-outline">✈ Telegram</a>
-        <a href="#download" class="btn btn-primary">⬇ Download v2.0</a>
+        <a href="https://t.me/UncGreedy" target="_blank" rel="noopener" class="btn btn-outline hide-xs">✈ Telegram</a>
+        <a href="#download" class="btn btn-primary hide-xs">⬇ Download v2.0</a>
+        <button id="menuToggle" class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
       </div>
     </div>
+    <nav id="mobileMenu" class="mobile-menu" aria-hidden="true">
+      <a href="#features">Features</a>
+      <a href="#automation">Automation</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#pricing">Plans</a>
+      <a href="#download">Download</a>
+      <div class="mobile-menu-cta">
+        <a href="https://t.me/UncGreedy" target="_blank" rel="noopener" class="btn btn-outline full">✈ Telegram (@UncGreedy)</a>
+        <a href="#download" class="btn btn-launch full">⬇ Download v2.0</a>
+      </div>
+    </nav>
   </header>
 
   <!-- Hero Section -->
@@ -298,6 +310,12 @@ ENDBLOCK</code></pre>
       </div>
     </div>
   </footer>
+
+  <!-- Sticky Mobile Bottom Bar -->
+  <div class="mobile-bottom-bar">
+    <a href="#download" class="btn btn-launch">⬇ Download</a>
+    <a href="https://t.me/UncGreedy" target="_blank" rel="noopener" class="btn btn-primary">✈ Telegram</a>
+  </div>
 
   <!-- Lightbox Modal -->
   <div id="lightbox" class="lightbox" aria-hidden="true">
