@@ -1,5 +1,5 @@
 {
-    "version":  "2.1.0",
+    "version":  "2.1.1",
     "url":  "https://github.com/dontworryaboutitfam/dontworryaboutitfam/releases/download/v2.0.0/NullTrace_Update_Setup.exe",
-    "notes":  "NullTrace v2.1.0: AI Studio, Stealth Audit, 1-to-1 Device Sync, PSD Editor upgrades, PrePaids, Proxy Auto-Failover, and Obfuscated Release."
+    "notes":  "NullTrace v2.1.1: Pro Studio PSD Editor upgrades (Eyedropper, Guides/Snap, Align/Transform, Color/Blur Adj, Batch Export), AI Config Studio (Gemini 3 Flash, Test API, Anti-Detect Fetch Elements table), Config Builder \u0026 Live Browser Recorder overhaul (pointer-capture drag, pre-made/custom variable dropdown, smart XPath, live in-place sync, append mode, SPA tracking, Export Cookies, trusted CDP clicks)."
 }
