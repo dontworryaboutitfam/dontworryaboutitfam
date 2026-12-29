@@ -1,5 +1,5 @@
 {
-    "version": "2.3.2",
+    "version": "2.3.3",
     "url": "https://github.com/dontworryaboutitfam/dontworryaboutitfam/releases/download/v2.0.0/NullTrace_Update_Setup.exe",
-    "notes": "NullTrace v2.3.2 — Redesigned Profile & Device Settings Studio, 10 real-world macOS profiles with Retina DPR and native WebGL parity, fresh unique HWID & MediaDevice salt on every preset/randomize, Job Runner per-run rotation, guaranteed browser cleanup on exit/stop, and Stop checkpoint & Resume."
+    "notes": "NullTrace v2.3.3 (Small Update) — Added the new 'Loop Back If' block under Conditions to easily loop back to any Label name or 1-based block number when a condition matches (with built-in Max Loop-Backs protection)."
 }
