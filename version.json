@@ -1,5 +1,5 @@
 {
-    "version":  "2.2.0",
-    "url":  "https://github.com/dontworryaboutitfam/dontworryaboutitfam/releases/download/v2.0.0/NullTrace_Update_Setup.exe",
-    "notes":  "NullTrace v2.2.0: Full Obsidian Glass \u0026 Electric Cyan UI redesign (custom dark titlebar, monochrome SVG sidebar, Ctrl+K command bar, Bento Dashboard with shaded sparklines, searchable/paginated profiles table, vertical glowing activity timeline, full-suite palette harmonization) + Core Engine overhaul (buffered ProxyAuthRelay + SOCKS5 timeouts, pooled SharedHttp, PSD buffer reuse, debounced saves, rolling suite_debug.log)."
+    "version": "2.3.2",
+    "url": "https://github.com/dontworryaboutitfam/dontworryaboutitfam/releases/download/v2.0.0/NullTrace_Update_Setup.exe",
+    "notes": "NullTrace v2.3.2 — Redesigned Profile & Device Settings Studio, 10 real-world macOS profiles with Retina DPR and native WebGL parity, fresh unique HWID & MediaDevice salt on every preset/randomize, Job Runner per-run rotation, guaranteed browser cleanup on exit/stop, and Stop checkpoint & Resume."
 }
