@@ -1,5 +1,5 @@
 {
-    "version": "2.3.3",
+    "version": "2.5.0",
     "url": "https://github.com/dontworryaboutitfam/dontworryaboutitfam/releases/download/v2.0.0/NullTrace_Update_Setup.exe",
-    "notes": "NullTrace v2.3.3 (Small Update) — Added the new 'Loop Back If' block under Conditions to easily loop back to any Label name or 1-based block number when a condition matches (with built-in Max Loop-Backs protection)."
+    "notes": "NullTrace v2.5.0 — Multi-Phone Side-by-Side Android 14 Studio (Auto/2/3/4-Up + Tiled Pop-Outs + Sync Input), Zero-ADB Direct Monitor (MMAP + VirtIO), Zero-Restart Live Camera2 Hot-Swap (Photos & Looping Videos), Native RIL HAL Hook (IMEI/IMSI/CellID/Carrier/Baseband), Real Wi-Fi 6 WPA2 SSID via netsimd, /proc/version & uname() stealth, Built-In SIP Trunk Calling, Native Memory Scanner, GMS Apps Restored, Vulkan Leak Fixed, BIN List & Community Forums Overhaul."
 }
